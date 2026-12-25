@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Hari's Biryanis — stylesheet entry point.
+   Imported by src/main.js and bundled by Vite. The real rules live in
+   src/styles/, split by section. Order matters: tokens first, reduced-motion
+   last.
+   ========================================================================== */
+
+@import './styles/base.css';
+@import './styles/header.css';
+@import './styles/hero.css';
+@import './styles/hero-visual.css';
+@import './styles/praise.css';
+@import './styles/menu.css';
+@import './styles/meet.css';
+@import './styles/find.css';
+@import './styles/footer.css';
+@import './styles/dialog.css';
+@import './styles/motion.css';

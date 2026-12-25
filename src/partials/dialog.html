@@ -1,0 +1,26 @@
+    <!-- ============================== PRE-ORDER JOKE DIALOG ============================== -->
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title">
+      <div class="ticket">
+        <button class="ticket__close" type="button" data-order-close aria-label="Close pre-order receipt">
+          <span aria-hidden="true">×</span>
+        </button>
+        <p class="ticket__kicker">Hari's Biryanis · Pre-order desk</p>
+        <h2 class="ticket__title" id="order-title" data-order-title>Order received!</h2>
+        <p class="ticket__message" data-order-message></p>
+
+        <div class="ticket__receipt">
+          <div class="ticket__items" data-order-items></div>
+          <p class="ticket__total"><span>Total</span><span data-order-total></span></p>
+        </div>
+
+        <p class="ticket__status">
+          <span class="ticket__status-label">Status</span>
+          <strong data-order-status></strong>
+        </p>
+
+        <button class="btn btn--gold ticket__again" type="button" data-order-again>
+          Try again anyway
+        </button>
+        <p class="ticket__fine">No real orders. No real money. Only biryani feelings.</p>
+      </div>
+    </dialog>

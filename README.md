@@ -3,7 +3,7 @@
 > Biryani so good it should be illegal.
 
 A joke restaurant website for **Hari**, founder, head chef and Head of Washing Up at the
-Winterfest biryani stall. Made with love by **Avijit (3DBOSS)** for Hari.
+Winterfest biryani stall. Made by **[Jit Designs](https://www.jitdesigns.cc.cd)** for Hari.
 
 Not a real restaurant. No real orders, no real prices, no real stars. Just one very real
 Winterfest legend. It is a static site (Vite + plain HTML, CSS and JavaScript), so it is fast,
@@ -30,37 +30,38 @@ npm run preview   # check the production build locally
 
 No Vercel config file and no environment variables are needed.
 
-## Hari's photo (swap in the real one later)
+## Hari's photo
 
-The site already shows an AI-generated stand-in portrait of Hari at `public/hari.jpg`
-(880 × 1184 JPEG, 238 KB). It loads in both the hero and the "Meet Hari" section.
-
-When the real photo is ready, replace that same file. No code changes are needed. Keep the
-same path and file name: lowercase `hari.jpg` inside the `public` folder.
+The real photo of Hari is in place at `public/hari.jpg` (JPEG, 800 × 1000 px, about 65 KB).
+The original is a very tall, narrow crop of Hari in his red t-shirt in the kitchen. To fill
+the frames without stretching the photo, `public/hari.jpg` shows the sharp portrait (face and
+curly hair near the top) in the centre, with a warm, blurred extension of the same photo on
+the sides. It loads in both the hero and the "Meet Hari" section.
 
 If `public/hari.jpg` is ever missing, the page shows the temporary styled placeholder that
 says **"Hari — Photo coming soon"** instead, so nothing breaks.
 
-### Where to put the real photo
+### Replacing the photo later
 
 ```
 public/hari.jpg
 ```
 
-- Replace the existing file at that exact path and file name: lowercase `hari.jpg` inside
-  the `public` folder.
+- Use that exact path and file name: lowercase `hari.jpg` inside the `public` folder.
 - The same file is used twice: in the hero and in the "Meet Hari" section.
-- The new file loads in both places automatically and hides the placeholder. No code
-  changes are needed.
+- A new file loads in both places automatically and hides the placeholder. No code changes
+  are needed.
 
 ### Photo tips
 
-- A portrait photo works best. The current stand-in is 880 × 1184 px. A real photo of about
-  **1000 × 1250 px** (4:5), JPEG, under about 500 KB also fits well.
+- The current file is 4:5 (800 × 1000 px). A replacement of about **1000 × 1250 px** (4:5),
+  JPEG, under about 500 KB also fits well.
 - Both images use `object-fit: cover`, so other shapes are cropped, not stretched. Keep Hari's
-  face near the top centre of the frame (about 20–25% down).
-- Hero frame: tall arch shape. "Meet Hari" frame: rounded rectangle. The hero crops the top
-  slightly more because of the arch.
+  face near the top centre of the frame.
+- Very tall, narrow photos do not fill a 4:5 frame on their own. The current file solves this
+  by keeping the sharp portrait in the middle and filling the sides with a blurred copy of
+  the same photo. Do the same if the next photo is very narrow, or crop it to 4:5.
+- Hero frame: tall arch shape. "Meet Hari" frame: rounded rectangle.
 - If you need to move the crop, edit `object-position` for `.hari-photo`,
   `.portrait--hero .hari-photo` or `.portrait--about .hari-photo` in `src/styles/hero-visual.css`
   or `src/styles/meet.css`.
@@ -69,7 +70,7 @@ public/hari.jpg
 
 ### Checklist
 
-1. Replace `public/hari.jpg` with the real photo.
+1. Replace `public/hari.jpg` with the new photo.
 2. Run `npm run dev` and check the hero and "Meet Hari" on a phone-size window.
 3. Commit and push to `main`. Vercel deploys it.
 
@@ -97,7 +98,8 @@ page. Look for the comments marked `HARI'S PHOTO #1` (in `src/partials/hero-visu
   ("Winterfest stall, follow the smell"), plus opening hours: open until the biryani runs out.
 - **Pre-order buttons**: every pre-order button opens a joke receipt. Click again for another
   ending. Nothing is ordered or sent anywhere.
-- **Footer**: credit and a clear "this is a joke" note.
+- **Footer**: "Made by Jit Designs" credit linking to <https://www.jitdesigns.cc.cd>, plus
+  the joke copyright line.
 
 ## How the page is built
 
@@ -119,7 +121,7 @@ haribiryani/
 ├── README.md
 ├── public/
 │   ├── favicon.svg            # steaming handi pot icon
-│   └── hari.jpg               # AI stand-in portrait; replace with the real photo here
+│   └── hari.jpg               # real photo of Hari (blurred side fill, 800 x 1000)
 └── src/
     ├── main.js                # pre-order joke dialog + imports the CSS
     ├── style.css              # imports src/styles/*.css

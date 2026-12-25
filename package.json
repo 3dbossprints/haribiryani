@@ -1,0 +1,15 @@
+{
+  "name": "haribiryani",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Hari's Biryanis — biryani so good it should be illegal. A joke restaurant site.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

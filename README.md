@@ -30,26 +30,33 @@ npm run preview   # check the production build locally
 
 No Vercel config file and no environment variables are needed.
 
-## Add Hari's photo (important)
+## Hari's photo (swap in the real one later)
 
-The site is ready for the real photo. Right now it shows a temporary styled placeholder
-that says **"Hari — Photo coming soon"**.
+The site already shows an AI-generated stand-in portrait of Hari at `public/hari.jpg`
+(880 × 1184 JPEG, 238 KB). It loads in both the hero and the "Meet Hari" section.
 
-### Where to put the photo
+When the real photo is ready, replace that same file. No code changes are needed. Keep the
+same path and file name: lowercase `hari.jpg` inside the `public` folder.
+
+If `public/hari.jpg` is ever missing, the page shows the temporary styled placeholder that
+says **"Hari — Photo coming soon"** instead, so nothing breaks.
+
+### Where to put the real photo
 
 ```
 public/hari.jpg
 ```
 
-- Use that exact path and file name: lowercase `hari.jpg` inside the `public` folder.
+- Replace the existing file at that exact path and file name: lowercase `hari.jpg` inside
+  the `public` folder.
 - The same file is used twice: in the hero and in the "Meet Hari" section.
-- When `public/hari.jpg` exists, it loads in both places and replaces the placeholder
-  automatically. No code changes are needed.
+- The new file loads in both places automatically and hides the placeholder. No code
+  changes are needed.
 
 ### Photo tips
 
-- A portrait photo works best. Recommended size: about **1000 × 1250 px** (4:5), JPEG, under
-  about 500 KB.
+- A portrait photo works best. The current stand-in is 880 × 1184 px. A real photo of about
+  **1000 × 1250 px** (4:5), JPEG, under about 500 KB also fits well.
 - Both images use `object-fit: cover`, so other shapes are cropped, not stretched. Keep Hari's
   face near the top centre of the frame (about 20–25% down).
 - Hero frame: tall arch shape. "Meet Hari" frame: rounded rectangle. The hero crops the top
@@ -62,13 +69,13 @@ public/hari.jpg
 
 ### Checklist
 
-1. Add the file at `public/hari.jpg`.
+1. Replace `public/hari.jpg` with the real photo.
 2. Run `npm run dev` and check the hero and "Meet Hari" on a phone-size window.
 3. Commit and push to `main`. Vercel deploys it.
 
-You can also add the photo straight on GitHub: **Add file → Upload files**, then type
-`public/hari.jpg` as the path (GitHub will create the `public` folder if needed). The folder
-already exists in this repo because it holds `favicon.svg`.
+You can also swap the photo straight on GitHub: open `public/hari.jpg`, click the pencil
+(edit), then **Upload** the new file, or use **Add file → Upload files** and keep the path
+`public/hari.jpg`.
 
 ### What if the photo is missing?
 
@@ -112,7 +119,7 @@ haribiryani/
 ├── README.md
 ├── public/
 │   ├── favicon.svg            # steaming handi pot icon
-│   └── hari.jpg               # <-- ADD HARI'S PHOTO HERE (not added yet)
+│   └── hari.jpg               # AI stand-in portrait; replace with the real photo here
 └── src/
     ├── main.js                # pre-order joke dialog + imports the CSS
     ├── style.css              # imports src/styles/*.css

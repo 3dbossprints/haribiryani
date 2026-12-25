@@ -85,6 +85,27 @@ themselves. The styled placeholder underneath stays visible, so visitors still s
 page. Look for the comments marked `HARI'S PHOTO #1` (in `src/partials/hero-visual.html`) and
 `HARI'S PHOTO #2` (in `src/partials/meet.html`).
 
+## Music
+
+The background song is "Hari's Biryani": `public/haris-biryani.mp3` (about 170 seconds,
+4.2 MB). It starts as soon as the page opens and loops for the whole visit. If the browser
+blocks sound before the first tap, the song starts muted and turns up to full volume on the
+visitor's first tap, key press, scroll or wheel, without starting again from the beginning.
+The joke receipt never pauses or resets it. Like any website, it stops when the tab is closed
+or the browser quits.
+
+The round sound button shows whether the sound is on. Only a tap on it turns the sound off.
+On phones it sits in the sticky header, so it never covers the hero or the menu; on wide
+screens (1320 px and up) it floats in the bottom-right corner.
+
+To replace the song, put a new MP3 at the same path and keep the same file name:
+
+```
+public/haris-biryani.mp3
+```
+
+Then run `npm run build` (or just push to `main`). No code changes are needed.
+
 ## What is on the page
 
 - **Hero**: tagline, big arch portrait of Hari, steam, rocking "Golden Handi Guide" seal.
@@ -98,6 +119,8 @@ page. Look for the comments marked `HARI'S PHOTO #1` (in `src/partials/hero-visu
   ("Winterfest stall, follow the smell"), plus opening hours: open until the biryani runs out.
 - **Pre-order buttons**: every pre-order button opens a joke receipt. Click again for another
   ending. Nothing is ordered or sent anywhere.
+- **Music**: "Hari's Biryani" plays in the background for the whole visit, with a round sound
+  button to turn it on or off.
 - **Footer**: "Made by Jit Designs" credit linking to <https://www.jitdesigns.cc.cd>, plus
   the joke copyright line.
 
@@ -121,14 +144,16 @@ haribiryani/
 ├── README.md
 ├── public/
 │   ├── favicon.svg            # steaming handi pot icon
-│   └── hari.jpg               # real photo of Hari (blurred side fill, 800 x 1000)
+│   ├── hari.jpg               # real photo of Hari (blurred side fill, 800 x 1000)
+│   └── haris-biryani.mp3      # background song, loops on the page
 └── src/
-    ├── main.js                # pre-order joke dialog + imports the CSS
+    ├── main.js                # background music + pre-order joke dialog + imports the CSS
     ├── style.css              # imports src/styles/*.css
     ├── partials/
     │   ├── head.html          # meta, title, fonts, favicon
+    │   ├── audio.html         # the <audio> element and its early start script
     │   ├── top.html           # ticker ribbon + skip link
-    │   ├── header.html        # logo + navigation
+    │   ├── header.html        # logo + navigation + sound button
     │   ├── hero.html          # hero text + call to action
     │   ├── hero-visual.html   # arch portrait (HARI'S PHOTO #1), pot, seal
     │   ├── praise.html        # guest book notes + awards plaque
@@ -151,6 +176,7 @@ haribiryani/
         ├── find.css           # map, address card, hours
         ├── footer.css         # footer
         ├── dialog.css         # ticket dialog
+        ├── sound.css          # round sound button (header on phones, floating on wide screens)
         └── motion.css         # prefers-reduced-motion overrides
 ```
 
@@ -160,6 +186,8 @@ haribiryani/
 - Fonts: Rozha One (display), Bricolage Grotesque (text) and Caveat (handwritten notes),
   loaded from Google Fonts. Everything else is self-contained: no external images, no
   trackers, no analytics. There are no hotlinked photos.
+- Music: one local MP3 file (`public/haris-biryani.mp3`). No third-party player, no streaming
+  service, no service worker.
 - Motion: ticker ribbon, steam, drifting spice seeds, rocking award seal, pulsing map pin,
   scent trail, gentle menu hover states and the ticket dialog.
 - Mobile-first layout. Respects `prefers-reduced-motion` and has visible keyboard focus.

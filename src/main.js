@@ -2,9 +2,136 @@ import './style.css';
 
 /* ------------------------------------------------------------------
    Hari's Biryanis — the only JavaScript on the site.
-   The "Pre-order" buttons open a joke receipt. Nothing is ordered,
-   stored or sent anywhere.
+   1. "Hari's Biryani.mp3": one background song for the whole page.
+      It loops forever, never pauses itself, and starts on arrival
+      (muted first if the browser blocks sound, then unmuted on the
+      visitor's first tap, key press, scroll or wheel).
+   2. The "Pre-order" buttons open a joke receipt. Nothing is ordered,
+      stored or sent anywhere.
 ------------------------------------------------------------------- */
+
+/* ============================ BACKGROUND MUSIC ============================ */
+
+const audio = document.getElementById('site-audio');
+const soundToggle = document.getElementById('sound-toggle');
+
+if (audio) {
+  audio.volume = 1;
+  audio.loop = true;
+
+  // soundOn = the visitor wants to hear the song. Only the sound button
+  // sets it to false. (The browser may hold the song muted for a moment
+  // when it blocks autoplay.)
+  let soundOn = true;
+
+  const isAudible = () => !audio.muted && !audio.paused && !audio.ended;
+
+  function syncSoundUi() {
+    if (!soundToggle) return;
+    const on = isAudible();
+    soundToggle.classList.toggle('is-on', on);
+    const label = on ? 'Mute music' : 'Unmute music';
+    soundToggle.setAttribute('aria-label', label);
+    soundToggle.title = label;
+  }
+
+  // Backup loop: the loop attribute does the real work, but if a browser
+  // ever ignores it, start again from the top when the song ends.
+  audio.addEventListener('ended', () => {
+    // Keep the muted state: only the sound button changes that.
+    audio.currentTime = 0;
+    const playing = audio.play();
+    if (playing && playing.catch) playing.catch(() => {});
+  });
+
+  ['play', 'playing', 'pause', 'ended', 'volumechange'].forEach((name) => {
+    audio.addEventListener(name, syncSoundUi);
+  });
+  syncSoundUi();
+
+  // ---- First interaction: unmute when the browser blocked sound ----
+  const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll', 'wheel'];
+  let unlockArmed = false;
+
+  function fromSoundButton(event) {
+    if (!soundToggle) return false;
+    const target = event.target;
+    return target instanceof Element && soundToggle.contains(target);
+  }
+
+  function armUnlock() {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    unlockEvents.forEach((name) => {
+      window.addEventListener(name, onFirstInteraction, { capture: true, passive: true });
+    });
+  }
+
+  function disarmUnlock() {
+    if (!unlockArmed) return;
+    unlockArmed = false;
+    unlockEvents.forEach((name) => {
+      window.removeEventListener(name, onFirstInteraction, { capture: true });
+    });
+  }
+
+  function onFirstInteraction(event) {
+    // Taps on the sound button belong to the button itself.
+    if (fromSoundButton(event)) return;
+    disarmUnlock();
+
+    if (!soundOn) return;
+    if (!audio.paused && !audio.muted) return; // already playing with sound
+
+    // Unmute first. If the song was running muted, it carries on from the
+    // same place; nothing restarts from the beginning.
+    audio.muted = false;
+    syncSoundUi();
+    const playing = audio.play();
+    if (playing && playing.catch) {
+      playing.catch(() => {
+        if (!soundOn) return;
+        // Some browsers want a stronger gesture (for example a click on iOS).
+        // Keep the song running muted for now and try again on the next
+        // interaction.
+        audio.muted = true;
+        if (audio.paused) {
+          const mutedPlay = audio.play();
+          if (mutedPlay && mutedPlay.catch) mutedPlay.catch(() => {});
+        }
+        syncSoundUi();
+        armUnlock();
+      });
+    }
+  }
+
+  armUnlock();
+
+  // ---- Sound button: the only thing that turns the sound off ----
+  if (soundToggle) {
+    soundToggle.addEventListener('click', () => {
+      if (isAudible()) {
+        // The visitor wants silence. Keep the song playing (muted) so that
+        // turning the sound back on carries on from the same place.
+        soundOn = false;
+        audio.muted = true;
+      } else {
+        // The visitor wants sound. This runs on a tap, so play() is allowed.
+        soundOn = true;
+        audio.muted = false;
+        const playing = audio.play();
+        if (playing && playing.catch) {
+          playing.catch(() => {
+            if (soundOn) armUnlock();
+          });
+        }
+      }
+      syncSoundUi();
+    });
+  }
+}
+
+/* ============================ PRE-ORDER JOKE RECEIPT ============================ */
 
 const dialog = document.getElementById('order-dialog');
 const triggers = document.querySelectorAll('[data-preorder]');

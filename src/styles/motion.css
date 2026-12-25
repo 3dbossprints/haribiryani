@@ -1,0 +1,62 @@
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ticker {
+    overflow-x: auto;
+  }
+
+  .ticker__track {
+    animation: none;
+  }
+
+  .ticker__group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .ticker__group {
+    margin-inline: auto;
+  }
+
+  .steam span {
+    opacity: 0.35;
+  }
+
+  .steam span:nth-child(1) {
+    transform: translateY(-0.4rem);
+  }
+
+  .steam span:nth-child(2) {
+    transform: translateY(-0.9rem);
+  }
+
+  .steam span:nth-child(3) {
+    transform: translateY(-1.4rem);
+  }
+
+  .spice {
+    animation: none;
+  }
+
+  .seal {
+    animation: none;
+    transform: rotate(-6deg);
+  }
+
+  .map-pin__pulse {
+    animation: none;
+    opacity: 0.3;
+    transform: scale(1.35);
+  }
+
+  .map-scent {
+    animation: none;
+  }
+}

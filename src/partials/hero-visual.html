@@ -1,0 +1,66 @@
+          <div class="hero__visual">
+            <div class="hero__arch">
+              <div class="arch-pot" aria-hidden="true">
+                <span class="steam"><span></span><span></span><span></span></span>
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M23 22c-2.5-3 2.5-5 0-8.5M32 20c-2.5-3 2.5-5 0-8.5M41 22c-2.5-3 2.5-5 0-8.5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".85" />
+                  <path d="M15 34h34" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                  <path d="M19 35c0 8 6 14 13 14s13-6 13-14z" fill="currentColor" />
+                </svg>
+              </div>
+
+              <figure class="portrait portrait--hero">
+                <div class="portrait__frame">
+                  <div class="photo-slot photo-slot--arch">
+                    <!-- TEMPORARY PLACEHOLDER: shows until public/hari.jpg exists. -->
+                    <div class="photo-fallback">
+                      <svg class="photo-fallback__pot" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M20 20c-3-4 3-6 0-11M32 18c-3-4 3-6 0-11M44 20c-3-4 3-6 0-11" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".8" />
+                        <path d="M10 32h44" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                        <path d="M14 33c0 13 8 21 18 21s18-8 18-21z" fill="currentColor" />
+                      </svg>
+                      <span class="photo-fallback__name">Hari</span>
+                      <span class="photo-fallback__badge">Photo coming soon</span>
+                      <span class="photo-fallback__hint">Curly hair · red t-shirt · legendary biryani</span>
+                    </div>
+
+                    <!--
+                      HARI'S PHOTO #1 (hero)
+                      Drop the real photo of Hari at:  public/hari.jpg
+                      It loads here and in "Meet Hari" automatically and replaces the placeholder.
+                      Both <img> tags share class "hari-photo" (object-fit: cover in src/style.css).
+                    -->
+                    <img
+                      class="hari-photo"
+                      src="/hari.jpg"
+                      width="1000"
+                      height="1250"
+                      alt="Hari, founder and head chef of Hari's Biryanis, with dark curly hair and a red t-shirt"
+                      onerror="this.classList.add('is-missing')"
+                      onload="this.classList.add('is-loaded')"
+                    />
+                  </div>
+                </div>
+                <figcaption class="portrait__caption">
+                  Hari. Founder, Head Chef, Head of Washing Up.
+                </figcaption>
+              </figure>
+
+              <div class="seal">
+                <svg viewBox="0 0 200 200" role="img" aria-label="Golden Handi Award: three stars, Winterfest 2026. Judged by Hari.">
+                  <defs>
+                    <path id="seal-arc" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" />
+                  </defs>
+                  <circle cx="100" cy="100" r="97" fill="#f6d68a" stroke="#4b0e18" stroke-width="3" />
+                  <circle cx="100" cy="100" r="90" fill="none" stroke="#4b0e18" stroke-width="1.5" stroke-dasharray="1.5 5" />
+                  <circle cx="100" cy="100" r="56" fill="#4b0e18" stroke="#b97e1e" stroke-width="2.5" />
+                  <circle cx="100" cy="100" r="49" fill="none" stroke="#e8b043" stroke-width="1.2" stroke-dasharray="1 4" />
+                  <text font-family="'Bricolage Grotesque', 'Trebuchet MS', sans-serif" font-weight="800" font-size="14" letter-spacing="2" fill="#4b0e18">
+                    <textPath href="#seal-arc" startOffset="1">GOLDEN HANDI AWARD ✦ WINTERFEST 2026 ✦ </textPath>
+                  </text>
+                  <text x="100" y="94" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#f6d68a" letter-spacing="2">★ ★ ★</text>
+                  <text x="100" y="113" text-anchor="middle" font-family="'Bricolage Grotesque', 'Trebuchet MS', sans-serif" font-weight="800" font-size="10" letter-spacing="1.8" fill="#fff4de">THREE STARS</text>
+                  <text x="100" y="128" text-anchor="middle" font-family="'Caveat', cursive" font-size="15" fill="#e8b043">judged by Hari</text>
+                </svg>
+              </div>
+            </div>

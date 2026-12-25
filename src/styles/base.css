@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Hari's Biryanis — styles
+   Palette: deep maroon, saffron, gold, cream. Fonts: Rozha One (display),
+   Bricolage Grotesque (text), Caveat (handwritten notes).
+   Mobile-first. All layout breakpoints are min-width.
+   ========================================================================== */
+
+:root {
+  --maroon-950: #26060c;
+  --maroon-900: #3a0912;
+  --maroon-800: #4b0e18;
+  --maroon-700: #671525;
+  --saffron: #f28c1b;
+  --saffron-bright: #ffa52f;
+  --gold: #e8b043;
+  --gold-light: #f6d68a;
+  --cream: #fff4de;
+  --paper: #fff6e3;
+  --ink: #2a1410;
+  --ink-soft: #5a3428;
+  --veg: #1f6b3a;
+  --nonveg: #8a2a12;
+  --chilli: #b3261e;
+
+  --font-display: 'Rozha One', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Bricolage Grotesque', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+
+  --jaali-light:
+    repeating-linear-gradient(45deg, rgba(246, 214, 138, 0.07) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(-45deg, rgba(246, 214, 138, 0.07) 0 1px, transparent 1px 30px);
+  --jaali-dark:
+    repeating-linear-gradient(45deg, rgba(75, 14, 24, 0.055) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(-45deg, rgba(75, 14, 24, 0.055) 0 1px, transparent 1px 30px);
+
+  --shadow-soft: 0 1rem 2.4rem rgba(38, 6, 12, 0.14);
+  --shadow-hard: 0 1.4rem 3rem rgba(15, 2, 5, 0.5);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--saffron-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--saffron);
+  color: var(--maroon-950);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 200;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: var(--gold-light);
+  color: var(--maroon-950);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.wrap {
+  width: min(100% - 2rem, 71rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    width: min(100% - 3.5rem, 71rem);
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.72rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--small {
+  min-height: 2.45rem;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.88rem;
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: var(--maroon-950);
+  box-shadow: 0 0.25rem 0 rgba(38, 6, 12, 0.4);
+}
+
+.btn--gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 0.45rem 0 rgba(38, 6, 12, 0.4);
+}
+
+.btn--ghost {
+  border-color: rgba(246, 214, 138, 0.65);
+  color: var(--cream);
+}
+
+.btn--ghost:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--maroon-950);
+  transform: translateY(-2px);
+}
+
+.btn--maroon {
+  background: var(--maroon-800);
+  color: var(--cream);
+  box-shadow: 0 0.25rem 0 rgba(75, 14, 24, 0.25);
+}
+
+.btn--maroon:hover {
+  background: var(--maroon-700);
+  transform: translateY(-2px);
+}

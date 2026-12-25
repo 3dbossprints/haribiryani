@@ -1,0 +1,321 @@
+/* ---------- Menu ---------- */
+.menu-section {
+  position: relative;
+  padding: 3.4rem 0 4rem;
+  color: var(--maroon-900);
+  background-color: var(--saffron);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(75, 14, 24, 0.06) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(-45deg, rgba(75, 14, 24, 0.06) 0 1px, transparent 1px 30px),
+    radial-gradient(80% 60% at 50% 0%, #ffab3a 0%, rgba(255, 171, 58, 0) 70%),
+    linear-gradient(180deg, #f59a26 0%, #ec8918 100%);
+}
+
+.menu-section .section-title {
+  color: var(--maroon-900);
+}
+
+.menu-section .section-lede {
+  color: var(--maroon-900);
+  opacity: 0.88;
+}
+
+.menu-board {
+  position: relative;
+  margin-top: 2.2rem;
+  padding: 1.5rem 1rem 1.3rem;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(75, 14, 24, 0.045) 1px, transparent 1.3px);
+  background-size: 15px 15px;
+  border: 2px solid var(--maroon-800);
+  border-radius: 0.9rem;
+  box-shadow:
+    0 1.6rem 3rem rgba(73, 22, 4, 0.28),
+    0 0.2rem 0 rgba(73, 22, 4, 0.2);
+}
+
+.menu-board::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(232, 176, 67, 0.9);
+  border-radius: 0.55rem;
+  pointer-events: none;
+}
+
+.menu-legend {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 1.1rem;
+  padding: 0.1rem 0.4rem 1.1rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px dashed rgba(75, 14, 24, 0.28);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--maroon-800);
+}
+
+.menu-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.menu-legend__note {
+  flex-basis: 100%;
+  text-align: center;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.menu-board__grid {
+  position: relative;
+  display: grid;
+  gap: 2.3rem;
+}
+
+.menu-group + .menu-group {
+  margin-top: 2.2rem;
+}
+
+.menu-group__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.2rem;
+  border-bottom: 2px solid var(--maroon-800);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.95rem;
+  line-height: 1;
+  color: var(--maroon-800);
+}
+
+.menu-group__title .diet {
+  margin: 0 0.25rem 0 0.1rem;
+  transform: scale(1.45);
+}
+
+.menu-group__title em {
+  font-family: var(--font-hand);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.22rem;
+  line-height: 1;
+  color: var(--maroon-700);
+  opacity: 0.9;
+}
+
+/* Indian veg / non-veg marks */
+.diet {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+}
+
+.diet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.diet--veg {
+  color: var(--veg);
+}
+
+.diet--veg::after {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.diet--nonveg {
+  color: var(--nonveg);
+}
+
+.diet--nonveg::after {
+  width: 0;
+  height: 0;
+  border-left: 0.22rem solid transparent;
+  border-right: 0.22rem solid transparent;
+  border-bottom: 0.38rem solid currentColor;
+}
+
+.dish {
+  position: relative;
+  padding: 0.95rem 0.45rem 1rem;
+  border-bottom: 1px dashed rgba(75, 14, 24, 0.24);
+  border-radius: 0.5rem;
+  transition:
+    background-color 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+.dish:last-child {
+  border-bottom: 0;
+}
+
+.dish__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.dish__head .diet {
+  position: relative;
+  top: 0.08rem;
+}
+
+.dish__name {
+  flex: 0 1 auto;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.32rem;
+  line-height: 1.12;
+  letter-spacing: 0.005em;
+  color: var(--maroon-900);
+}
+
+.dish__dots {
+  flex: 1 1 1.2rem;
+  min-width: 0.8rem;
+  border-bottom: 2px dotted rgba(75, 14, 24, 0.35);
+  transform: translateY(-0.22em);
+}
+
+.dish__price {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--maroon-800);
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.dish__desc {
+  max-width: 46ch;
+  margin-top: 0.28rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.dish__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.3rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tag--pick {
+  background: var(--maroon-800);
+  color: var(--gold-light);
+}
+
+.tag--feeds {
+  background: var(--saffron);
+  color: var(--maroon-950);
+}
+
+.tag--secret {
+  border: 1.5px solid var(--maroon-700);
+  color: var(--maroon-700);
+}
+
+.tag--soldout {
+  background: var(--chilli);
+  color: #fff7e6;
+  transform: rotate(-2deg);
+}
+
+.dish--soldout .dish__name,
+.dish--soldout .dish__price {
+  opacity: 0.55;
+}
+
+@media (hover: hover) {
+  .dish:hover {
+    padding-left: 0.9rem;
+    background: rgba(242, 140, 27, 0.12);
+  }
+
+  .dish:hover .dish__price {
+    color: var(--chilli);
+    transform: rotate(-4deg) scale(1.08);
+  }
+}
+
+.menu-board__foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  margin-top: 1.9rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(75, 14, 24, 0.2);
+}
+
+.menu-board__foot p {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--maroon-700);
+}
+
+@media (min-width: 640px) {
+  .menu-board {
+    padding: 2.1rem 1.9rem 1.7rem;
+  }
+
+  .menu-legend__note {
+    flex-basis: auto;
+  }
+
+  .dish__name {
+    font-size: 1.42rem;
+  }
+}
+
+@media (min-width: 920px) {
+  .menu-section {
+    padding: 5rem 0 5.4rem;
+  }
+
+  .menu-board {
+    margin-top: 2.6rem;
+    padding: 2.4rem 2.6rem 1.9rem;
+  }
+
+  .menu-board__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.2rem;
+    align-items: start;
+  }
+}

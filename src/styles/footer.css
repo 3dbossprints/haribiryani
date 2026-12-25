@@ -76,6 +76,17 @@
   color: rgba(255, 244, 222, 0.72);
 }
 
+.footer__credit a {
+  color: var(--gold-light);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__credit a:hover {
+  color: var(--cream);
+}
+
 .footer__copy {
   font-size: 0.78rem;
   color: rgba(255, 244, 222, 0.55);

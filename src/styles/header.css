@@ -1,0 +1,148 @@
+/* ---------- Top ticker ---------- */
+.ticker {
+  overflow: hidden;
+  background: var(--maroon-950);
+  color: var(--gold-light);
+  border-bottom: 1px solid rgba(232, 176, 67, 0.28);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: tickerMove 34s linear infinite;
+}
+
+.ticker__group {
+  display: flex;
+  align-items: center;
+  padding: 0.52rem 0;
+}
+
+.ticker__group span {
+  padding: 0 1rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker__group .ticker__star {
+  padding: 0;
+  color: var(--saffron-bright);
+  font-size: 0.8rem;
+}
+
+@keyframes tickerMove {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(58, 9, 18, 0.95);
+  border-bottom: 1px solid rgba(232, 176, 67, 0.3);
+  color: var(--cream);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--cream);
+}
+
+.brand__emblem {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--maroon-950);
+  border: 1.5px solid var(--gold);
+  color: var(--gold-light);
+}
+
+.brand__emblem svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  padding-bottom: 0.18rem;
+  white-space: nowrap;
+}
+
+.brand__name span {
+  color: var(--gold);
+}
+
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: 1.7rem;
+}
+
+.site-nav a {
+  position: relative;
+  padding: 0.35rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--cream);
+}
+
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+
+.site-nav a:hover {
+  color: var(--gold-light);
+}
+
+.site-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.site-header__cta {
+  display: inline-flex;
+}
+
+@media (min-width: 860px) {
+  .site-nav {
+    display: flex;
+  }
+
+  .site-header__cta {
+    display: none;
+  }
+}

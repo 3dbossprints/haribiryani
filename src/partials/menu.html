@@ -1,0 +1,32 @@
+      <!-- ============================== MENU ============================== -->
+      <section class="menu-section" id="menu" aria-labelledby="menu-title">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="flourish flourish--maroon" aria-hidden="true"><span></span>✦<span></span></p>
+            <h2 class="section-title" id="menu-title">The Menu</h2>
+            <p class="section-lede">
+              Whole pounds only. No pence. Hari does not believe in pence.
+            </p>
+          </header>
+
+          <div class="menu-board">
+            <p class="menu-legend">
+              <span class="menu-legend__item"><span class="diet diet--veg" aria-hidden="true"></span> Veg</span>
+              <span class="menu-legend__item"><span class="diet diet--nonveg" aria-hidden="true"></span> Non-veg</span>
+              <span class="menu-legend__note">Same symbols as every menu in India. We take this seriously.</span>
+            </p>
+
+            <div class="menu-board__grid">
+              {{include:src/partials/menu-nonveg.html}}
+              {{include:src/partials/menu-veg.html}}
+            </div>
+
+            <div class="menu-board__foot">
+              <p>Prices are imaginary. The portions were not.</p>
+              <button class="btn btn--maroon btn--small" type="button" data-preorder>
+                Pre-order a plate
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>

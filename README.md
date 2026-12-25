@@ -55,9 +55,10 @@ public/hari.jpg
 - Hero frame: tall arch shape. "Meet Hari" frame: rounded rectangle. The hero crops the top
   slightly more because of the arch.
 - If you need to move the crop, edit `object-position` for `.hari-photo`,
-  `.portrait--hero .hari-photo` or `.portrait--about .hari-photo` in `src/style.css`.
-- The alt text is set in `index.html` on both `<img class="hari-photo">` tags. Update it if
-  you like.
+  `.portrait--hero .hari-photo` or `.portrait--about .hari-photo` in `src/styles/hero-visual.css`
+  or `src/styles/meet.css`.
+- The alt text lives in `src/partials/hero-visual.html` and `src/partials/meet.html` on the
+  `<img class="hari-photo">` tags. Update it if you like.
 
 ### Checklist
 
@@ -73,11 +74,12 @@ already exists in this repo because it holds `favicon.svg`.
 
 Nothing breaks. The `<img>` tags share the class `hari-photo` and use `onerror` to hide
 themselves. The styled placeholder underneath stays visible, so visitors still see a finished
-page. Look for the comments marked `HARI'S PHOTO #1` and `HARI'S PHOTO #2` in `index.html`.
+page. Look for the comments marked `HARI'S PHOTO #1` (in `src/partials/hero-visual.html`) and
+`HARI'S PHOTO #2` (in `src/partials/meet.html`).
 
 ## What is on the page
 
-- **Hero**: tagline, big arch portrait of Hari, steam, rotating "Golden Handi Guide" seal.
+- **Hero**: tagline, big arch portrait of Hari, steam, rocking "Golden Handi Guide" seal.
 - **The Guest Book**: fake praise quotes from Winterfest, plus the Golden Handi Guide
   three-star award and other made-up honours.
 - **The Menu**: non-veg and veg biryanis plus sides, with real Indian veg/non-veg marks.
@@ -90,19 +92,57 @@ page. Look for the comments marked `HARI'S PHOTO #1` and `HARI'S PHOTO #2` in `i
   ending. Nothing is ordered or sent anywhere.
 - **Footer**: credit and a clear "this is a joke" note.
 
+## How the page is built
+
+The page is split into small HTML partials in `src/partials/`. A tiny plugin in
+`vite.config.js` (about 50 lines, no extra packages) replaces placeholders like
+`{{include:src/partials/hero.html}}` with the matching file during `npm run dev` and
+`npm run build`. The built site is one normal static `dist/index.html` with all the text in
+it. Editing a partial reloads the browser in dev.
+
+CSS is split the same way in `src/styles/`, and `src/style.css` imports them in order.
+
 ## Project structure
 
 ```
 haribiryani/
-├── index.html          # all page content
-├── src/
-│   ├── main.js         # pre-order joke dialog + imports the CSS
-│   └── style.css       # all styles, colours, fonts, motion
-├── public/
-│   ├── favicon.svg     # steaming handi pot icon
-│   └── hari.jpg        # <-- ADD HARI'S PHOTO HERE (not added yet)
+├── index.html                 # page shell: lists which partials to inline
+├── vite.config.js             # tiny HTML include plugin
 ├── package.json
-└── README.md
+├── README.md
+├── public/
+│   ├── favicon.svg            # steaming handi pot icon
+│   └── hari.jpg               # <-- ADD HARI'S PHOTO HERE (not added yet)
+└── src/
+    ├── main.js                # pre-order joke dialog + imports the CSS
+    ├── style.css              # imports src/styles/*.css
+    ├── partials/
+    │   ├── head.html          # meta, title, fonts, favicon
+    │   ├── top.html           # ticker ribbon + skip link
+    │   ├── header.html        # logo + navigation
+    │   ├── hero.html          # hero text + call to action
+    │   ├── hero-visual.html   # arch portrait (HARI'S PHOTO #1), pot, seal
+    │   ├── praise.html        # guest book notes + awards plaque
+    │   ├── menu.html          # menu board wrapper, legend, footer
+    │   ├── menu-nonveg.html   # non-veg dishes
+    │   ├── menu-veg.html      # veg dishes + sides
+    │   ├── meet.html          # Meet Hari (HARI'S PHOTO #2) + official record
+    │   ├── find.html          # Find Hari heading, address card, hours
+    │   ├── map.html           # hand-drawn Winterfest map with the pin
+    │   ├── footer.html        # footer + credit
+    │   └── dialog.html        # joke pre-order receipt markup
+    └── styles/
+        ├── base.css           # colours, fonts, reset, buttons
+        ├── header.css         # ticker + header
+        ├── hero.css           # hero background, text, stamp
+        ├── hero-visual.css    # photo slot, placeholder, steam, seal
+        ├── praise.css         # section heads, guest book, plaque
+        ├── menu.css           # menu board, diet marks, dishes, tags
+        ├── meet.css           # Meet Hari + dossier
+        ├── find.css           # map, address card, hours
+        ├── footer.css         # footer
+        ├── dialog.css         # ticket dialog
+        └── motion.css         # prefers-reduced-motion overrides
 ```
 
 ## Design notes

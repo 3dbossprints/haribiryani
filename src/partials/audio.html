@@ -1,0 +1,34 @@
+    <!-- ============================== BACKGROUND MUSIC ============================== -->
+    <!--
+      "Hari's Biryani.mp3" — one song for the whole page. It loops forever.
+      The round sound button is in the header (src/partials/header.html).
+      src/main.js handles the first-tap unmute, the loop backup and the button.
+    -->
+    <audio
+      id="site-audio"
+      class="site-audio"
+      src="/haris-biryani.mp3"
+      loop
+      preload="auto"
+      playsinline
+      aria-hidden="true"
+    ></audio>
+    <script>
+      // Start the song at once, before the rest of the page has parsed.
+      // Browsers may block sound until the first tap: then start muted so the
+      // song is already running, and src/main.js unmutes it on the first tap.
+      (function () {
+        var audio = document.getElementById('site-audio');
+        if (!audio) return;
+        audio.volume = 1;
+        var playing = audio.play();
+        if (playing && playing.catch) {
+          playing.catch(function () {
+            if (!audio.paused) return;
+            audio.muted = true;
+            var mutedPlay = audio.play();
+            if (mutedPlay && mutedPlay.catch) mutedPlay.catch(function () {});
+          });
+        }
+      })();
+    </script>

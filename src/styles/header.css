@@ -45,18 +45,30 @@
   position: sticky;
   top: 0;
   z-index: 60;
+  color: var(--cream);
+}
+
+/* The blurred bar is a pseudo-element, not a filter on the header itself.
+   A backdrop-filter on the header would make the floating sound button on
+   wide screens stick to the header instead of to the corner of the screen. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   background: rgba(58, 9, 18, 0.95);
   border-bottom: 1px solid rgba(232, 176, 67, 0.3);
-  color: var(--cream);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
 .site-header__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
   min-height: 4.1rem;
 }
 
@@ -85,9 +97,11 @@
   height: 1.45rem;
 }
 
+/* Scales down a little on phones so the logo, sound button and Pre-order
+   button all fit in one row. */
 .brand__name {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: clamp(1.1rem, 5vw, 1.45rem);
   line-height: 1;
   padding-bottom: 0.18rem;
   white-space: nowrap;
@@ -135,11 +149,26 @@
 
 .site-header__cta {
   display: inline-flex;
+  padding-inline: 0.7rem;
+  white-space: nowrap;
+}
+
+/* On very narrow phones the header keeps the logo and the sound button; the
+   hero and the menu still have their own Pre-order buttons. */
+@media (max-width: 359px) {
+  .site-header__cta {
+    display: none;
+  }
 }
 
 @media (min-width: 860px) {
+  .site-header__inner {
+    gap: 1rem;
+  }
+
   .site-nav {
     display: flex;
+    margin-left: auto;
   }
 
   .site-header__cta {

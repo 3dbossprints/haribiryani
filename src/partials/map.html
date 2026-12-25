@@ -1,0 +1,84 @@
+            <figure class="map-card">
+              <div class="map-card__frame">
+                <svg
+                  class="map"
+                  viewBox="0 0 520 520"
+                  role="img"
+                  aria-label="Stylised map of Winterfest. Hari's biryani stall is in the middle, marked with a pin. A dotted smell trail leads to it past the Choir Stage, the Snow Zone and the Mulled Juice stand."
+                >
+                  <rect width="520" height="520" fill="#f9e8c6" />
+
+                  <!-- faint map grid -->
+                  <g stroke="#4b0e18" stroke-width="1" opacity=".07">
+                    <path d="M0 130h520M0 260h520M0 390h520M130 0v520M260 0v520M390 0v520" />
+                  </g>
+
+                  <!-- roads -->
+                  <path d="M258 520 C258 462 300 446 292 388 S226 318 268 258 S372 198 424 186" fill="none" stroke="#fff7e6" stroke-width="30" stroke-linecap="round" />
+                  <path d="M258 520 C258 462 300 446 292 388 S226 318 268 258 S372 198 424 186" fill="none" stroke="#d6a04a" stroke-width="2" stroke-dasharray="8 11" stroke-linecap="round" />
+
+                  <!-- landmarks -->
+                  <g>
+                    <rect x="300" y="70" width="186" height="104" rx="18" fill="#f5d599" stroke="#4b0e18" stroke-width="2.5" />
+                    <path d="M322 122h142M322 138h142" stroke="#4b0e18" stroke-width="1.5" opacity=".2" />
+                    <text x="393" y="118" text-anchor="middle" font-family="'Bricolage Grotesque', 'Trebuchet MS', sans-serif" font-weight="800" font-size="20" fill="#4b0e18">School Hall</text>
+                    <text x="393" y="142" text-anchor="middle" font-family="'Caveat', cursive" font-size="20" fill="#7a3b22">warm, mostly</text>
+                  </g>
+
+                  <g>
+                    <ellipse cx="142" cy="220" rx="86" ry="46" fill="#f4dbb0" stroke="#4b0e18" stroke-width="2.5" />
+                    <text x="142" y="226" text-anchor="middle" font-family="'Bricolage Grotesque', 'Trebuchet MS', sans-serif" font-weight="800" font-size="19" fill="#4b0e18">Choir Stage</text>
+                  </g>
+
+                  <g>
+                    <ellipse cx="98" cy="432" rx="76" ry="50" fill="#e9e5d8" stroke="#4b0e18" stroke-width="2.5" />
+                    <text x="98" y="430" text-anchor="middle" font-family="'Bricolage Grotesque', 'Trebuchet MS', sans-serif" font-weight="800" font-size="18" fill="#4b0e18">Snow Zone</text>
+                    <text x="98" y="451" text-anchor="middle" font-family="'Caveat', cursive" font-size="19" fill="#7a3b22">bring gloves</text>
+                  </g>
+
+                  <g>
+                    <circle cx="452" cy="434" r="44" fill="#f2bd77" stroke="#4b0e18" stroke-width="2.5" />
+                    <text x="452" y="430" text-anchor="middle" font-family="'Bricolage Grotesque', 'Trebuchet MS', sans-serif" font-weight="800" font-size="17" fill="#4b0e18">Mulled</text>
+                    <text x="452" y="450" text-anchor="middle" font-family="'Bricolage Grotesque', 'Trebuchet MS', sans-serif" font-weight="800" font-size="17" fill="#4b0e18">Juice</text>
+                  </g>
+
+                  <!-- title + compass -->
+                  <text x="28" y="56" font-family="'Rozha One', Georgia, serif" font-size="42" fill="#4b0e18">Winterfest</text>
+                  <text x="31" y="83" font-family="'Caveat', cursive" font-weight="700" font-size="24" fill="#7a3b22">a very serious map</text>
+                  <g transform="translate(54 148)">
+                    <path d="M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z" fill="#e8b043" stroke="#4b0e18" stroke-width="1.8" stroke-linejoin="round" />
+                    <text x="0" y="-28" text-anchor="middle" font-family="'Bricolage Grotesque', 'Trebuchet MS', sans-serif" font-weight="800" font-size="15" fill="#4b0e18">N</text>
+                  </g>
+
+                  <!-- smell trail -->
+                  <path class="map-scent" d="M206 506 C160 446 150 382 190 336 S270 304 318 304" fill="none" stroke="#f28c1b" stroke-width="6.5" stroke-linecap="round" />
+                  <text x="40" y="338" font-family="'Caveat', cursive" font-weight="700" font-size="27" fill="#8a3a12" transform="rotate(-8 40 338)">follow the smell</text>
+
+                  <!-- stall pot -->
+                  <g>
+                    <path d="M296 318h44" stroke="#4b0e18" stroke-width="5" stroke-linecap="round" />
+                    <path d="M300 320c0 16 9 26 18 26s18-10 18-26z" fill="#4b0e18" />
+                    <path d="M290 318c0-4 4-6 8-5M346 318c0-4-4-6-8-5" fill="none" stroke="#4b0e18" stroke-width="4" stroke-linecap="round" />
+                  </g>
+
+                  <!-- pin -->
+                  <g>
+                    <circle class="map-pin__pulse" cx="318" cy="248" r="30" fill="#f28c1b" />
+                    <path d="M318 302 C308 286 288 268 288 248 A30 30 0 1 1 348 248 C348 268 328 286 318 302 Z" fill="#4b0e18" stroke="#e8b043" stroke-width="3.5" />
+                    <circle cx="318" cy="248" r="19" fill="#e8b043" />
+                    <text x="318" y="257" text-anchor="middle" font-family="'Rozha One', Georgia, serif" font-size="27" fill="#4b0e18">H</text>
+                  </g>
+
+                  <!-- stall plate -->
+                  <g>
+                    <rect x="220" y="358" width="184" height="56" rx="13" fill="#4b0e18" stroke="#e8b043" stroke-width="2.5" />
+                    <text x="312" y="382" text-anchor="middle" font-family="'Bricolage Grotesque', 'Trebuchet MS', sans-serif" font-weight="800" font-size="17" letter-spacing="1.4" fill="#f6d68a">HARI'S STALL</text>
+                    <text x="312" y="403" text-anchor="middle" font-family="'Caveat', cursive" font-size="20" fill="#fff4de">Winterfest, obviously</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption>
+                Map not to scale. Mostly not to reality either. No street address exists: it is a
+                school festival.
+              </figcaption>
+            </figure>
